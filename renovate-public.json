@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Wave RF's shared Renovate defaults for public repositories: updates on Mondays and Tuesdays (UTC), non-major updates grouped into one PR, at most 2 open, GitHub Actions pinned by digest, a 3-day minimum release age, and security fixes at any time. Extend it with {\"extends\": [\"github>Wave-RF/.github:renovate-public\"]}.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommitsDisabled"
+  ],
+  "timezone": "Etc/UTC",
+  "schedule": [
+    "* * * * 1,2"
+  ],
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 2,
+  "branchConcurrentLimit": 2,
+  "dependencyDashboard": {
+    "enabled": false
+  },
+  "rebaseWhen": "conflicted",
+  "minimumReleaseAge": "3 days",
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "One PR a week for everything that isn't a major update.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major"
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "description": "Security fixes skip the weekly window and the release-age wait.",
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": null,
+    "labels": [
+      "dependencies",
+      "security"
+    ]
+  },
+  "lockFileMaintenance": {
+    "schedule": [
+      "* * * * 1,2"
+    ]
+  }
+}
