@@ -33,6 +33,13 @@
       ],
       "groupName": "non-major dependencies",
       "groupSlug": "non-major"
+    },
+    {
+      "description": "Only Docker Hub gives images a release date. Without one the 3-day wait never ends, so the images of other registries skip it.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ],
   "vulnerabilityAlerts": {
