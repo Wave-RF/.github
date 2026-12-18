@@ -1,14 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Wave RF's shared Renovate defaults for public repositories: updates on Mondays and Tuesdays (UTC), non-major updates grouped into one PR, at most 2 open, GitHub Actions pinned by digest, a 3-day minimum release age, and security fixes at any time. Extend it with {\"extends\": [\"github>Wave-RF/.github:renovate-public\"]}.",
+  "description": "Wave RF's shared Renovate defaults for public repositories: updates on Saturdays and Sundays (US Eastern) (outside the working week, so a restart after a merge disturbs nobody), non-major updates grouped into one PR, at most 2 open, GitHub Actions pinned by digest, a 3-day minimum release age, and security fixes at any time. Extend it with {\"extends\": [\"github>Wave-RF/.github:renovate-public\"]}.",
   "extends": [
     "config:recommended",
     "helpers:pinGitHubActionDigests",
     ":semanticCommitsDisabled"
   ],
-  "timezone": "Etc/UTC",
+  "timezone": "America/New_York",
   "schedule": [
-    "* * * * 1,2"
+    "* * * * 0,6"
   ],
   "prConcurrentLimit": 2,
   "prHourlyLimit": 2,
@@ -55,7 +55,7 @@
   },
   "lockFileMaintenance": {
     "schedule": [
-      "* * * * 1,2"
+      "* * * * 0,6"
     ]
   }
 }
